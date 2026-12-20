@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Signalbench | Routing evaluation</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f5f6fa;
+      color: #20243b;
+      font:
+        15px 'Segoe UI',
+        sans-serif;
+    }
+    header,
+    section,
+    nav,
+    article {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    header {
+      background: #171a33;
+      color: white;
+      padding: 19px 5%;
+      font-size: 21px;
+      letter-spacing: -0.7px;
+    }
+    header b:before {
+      content: '▥';
+      color: #ad9bff;
+      font-size: 26px;
+      margin-right: 9px;
+    }
+    header span {
+      font: 14px 'Segoe UI';
+      color: #bbc0db;
+      letter-spacing: 0;
+      border-left: 1px solid #424662;
+      padding-left: 20px;
+      margin-left: 9px;
+    }
+    main {
+      max-width: 1180px;
+      margin: 36px auto;
+      padding: 0 22px;
+    }
+    small,
+    label {
+      font:
+        600 11px Consolas,
+        monospace;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+      color: #7061cf;
+    }
+    h1 {
+      margin: 6px 0;
+      font-size: clamp(26px, 4vw, 36px);
+      letter-spacing: -1.4px;
+    }
+    p {
+      color: #626a83;
+      margin: 4px 0 12px;
+      line-height: 1.55;
+    }
+    button,
+    input {
+      font: 600 14px 'Segoe UI';
+      padding: 10px 15px;
+      border: 1px solid #dce0eb;
+      border-radius: 8px;
+      background: white;
+      color: #464e6b;
+      cursor: pointer;
+    }
+    button:hover {
+      border-color: #7261da;
+    }
+    .push {
+      margin-left: auto;
+    }
+    .primary {
+      background: #6048d9;
+      color: white;
+      border-color: transparent;
+    }
+    article {
+      align-items: stretch;
+      margin: 22px 0;
+      gap: 16px;
+    }
+    article div,
+    aside,
+    dialog {
+      background: white;
+      border: 1px solid #dfe3ee;
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 3px 6px #15204a04;
+    }
+    article div {
+      flex: 1 1 190px;
+    }
+    article div:last-child {
+      flex: 2;
+    }
+    strong {
+      font-size: 36px;
+      display: block;
+      margin: 7px 0;
+      letter-spacing: -1px;
+    }
+    article small {
+      color: #606987;
+    }
+    em {
+      font: 13px 'Segoe UI';
+      color: #69708a;
+    }
+    i {
+      display: block;
+      height: 8px;
+      background: #e9ebf4;
+      border-radius: 6px;
+      margin: 6px 0 10px;
+      overflow: hidden;
+    }
+    i b {
+      display: block;
+      background: #7461e5;
+      height: 100%;
+    }
+    i:first-of-type b {
+      background: #aeb7d0;
+    }
+    aside {
+      padding: 0;
+      overflow: hidden;
+    }
+    nav {
+      padding: 18px;
+    }
+    nav button {
+      border-color: transparent;
+    }
+    button.active {
+      background: #eeeaff;
+      color: #5034c3;
+    }
+    input {
+      max-width: 100%;
+      font-weight: 400;
+      cursor: text;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      text-align: left;
+      font-size: 14px;
+    }
+    td,
+    th {
+      padding: 15px 19px;
+      border-top: 1px solid #e8eaf1;
+    }
+    th {
+      background: #fafbfe;
+      color: #6c7288;
+      font-size: 12px;
+    }
+    td:first-child {
+      color: #8289a0;
+      font: 13px Consolas;
+    }
+    td:nth-child(2) {
+      font-weight: 500;
+    }
+    td button {
+      padding: 5px 11px;
+      border: none;
+      background: #e1f6ef;
+      color: #157456;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    .bad {
+      color: #b54423;
+      background: #ffebe1;
+    }
+    dialog {
+      width: min(460px, 95vw);
+      overflow-wrap: anywhere;
+    }
+    dialog::backdrop {
+      background: #0a11265e;
+    }
+    dialog p {
+      margin: 17px 0;
+    }
+    dialog button {
+      float: right;
+    }
+    #error {
+      color: #b54423;
+    }
+    footer {
+      margin: 18px 0;
+      color: #687089;
+      font-size: 13px;
+    }
+    @media (max-width: 700px) {
+      .push {
+        margin: 0;
+      }
+      header span {
+        display: none;
+      }
+      article div {
+        padding: 15px;
+        flex-basis: 130px;
+      }
+      td,
+      th {
+        padding: 12px 8px;
+      }
+      td:first-child,
+      th:first-child,
+      td:nth-child(3),
+      th:nth-child(3),
+      td:nth-child(4),
+      th:nth-child(4) {
+        display: none;
+      }
+      main {
+        padding: 0 12px;
+      }
+    }
+  </style>
+  <header>
+    <b>Signalbench</b><span>Evaluation workspace</span
+    ><span class="push">Local session &nbsp; / &nbsp; Synthetic tickets</span>
+  </header>
+  <main>
+    <section>
+      <div>
+        <small>Support operations &nbsp; / &nbsp; Suite 01</small>
+        <h1>Ticket routing accuracy</h1>
+        <p>Compare predicted queues against 12 hand-labeled requests.</p>
+      </div>
+      <button class="push" id="load">↑ &nbsp; Import run</button
+      ><input type="file" id="file" hidden accept=".json" /><button class="primary" id="download">
+        ↓ &nbsp; Export report
+      </button>
+    </section>
+    <div id="error" role="alert"></div>
+    <article>
+      <div><small>Exact match</small><strong id="score"></strong><em id="delta"></em></div>
+      <div><small>Correct routes</small><strong id="hits"></strong><em>Across four queues</em></div>
+      <div><small>Needs review</small><strong id="miss"></strong><em>Misrouted tickets</em></div>
+      <div>
+        <small>Accuracy by run</small>
+        <p></p>
+        <em>Baseline · 75%</em><i><b style="width: 75%"></b></i><em id="run"></em
+        ><i><b id="bar"></b></i>
+      </div>
+    </article>
+    <aside>
+      <nav>
+        <button id="base">Baseline</button><button id="candidate">Candidate</button
+        ><button hidden id="custom">Imported</button
+        ><input
+          class="push"
+          id="query"
+          placeholder="Search tickets"
+          aria-label="Search tickets"
+        /><button id="fail">Failures only</button>
+      </nav>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Customer request</th>
+            <th>Expected</th>
+            <th>Predicted</th>
+            <th>Inspect</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </aside>
+    <footer>
+      Baseline and candidate are illustrative fixtures. Import a JSON array of 12 predictions in
+      ticket order to test another run.
+    </footer>
+  </main>
+  <dialog>
+    <small>Ticket analysis</small>
+    <h2></h2>
+    <p></p>
+    <button onclick="this.parentNode.close()">Close</button>
+  </dialog>
+  <script src="cases.js"></script>
+  <script src="app.js"></script>
+</html>

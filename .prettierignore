@@ -1,0 +1,11 @@
+# Docs keep their own formatting.
+docs/**
+*.md
+package-lock.json
+# Claude's settings and skills keep their own formatting.
+.claude/
+node_modules/
+.next/
+dist/
+coverage/
+next-env.d.ts

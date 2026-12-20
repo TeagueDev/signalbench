@@ -1,0 +1,80 @@
+# The merge gate (the merge gate rules are in the "Review" section of the repo's CLAUDE.md). It
+# squash merges a PR only when scripts/merge-gate/decide.mjs says every rule holds. It runs the
+# default branch's copy of the gate, never the PR's, and installs nothing.
+#
+# Actions minutes: a job skipped by its `if` is free; each gate run that is not skipped bills about
+# 1 minute. Three triggers. A packreview review: the job runs only when the review is the owner's
+# COMMENT and carries a verdict line. A green ci run on a PR: once per push. So a clean PR (one
+# push, one review) costs about 2 billed minutes, and each extra push or review adds about 1. A hand
+# dispatch by the owner, the recovery when a later fix cleared a skip and no event is left to come
+# (GitHub has none for a resolved thread): about 1 minute, only when someone runs it.
+#
+# The payload gives the gate the PR number (review, or the dispatch's `pr` input) or the head sha
+# (ci run) and nothing else. The review body appears only in the job's `if` below, never in a
+# `run:` line or an env var. The dispatch input is read in node from the event file and must be
+# digits.
+#
+# Known limit: a pull_request_review run takes this file from the PR's merge ref (so does a dispatch
+# with --ref naming a PR branch, which is why the command below has none), so a PR that edits it
+# runs its own edit with this job's write token. Splitting the job would not close that, since
+# any branch pushed here can add a workflow of its own. The control is who can push: only the
+# owner's sessions push, and `.github/**` is a held path the owner merges by hand.
+name: auto-merge
+
+on:
+  pull_request_review:
+    types: [submitted]
+  # Safe here: the job checks out the default branch only and never runs the PR's code.
+  workflow_run: # zizmor: ignore[dangerous-triggers]
+    workflows: [ci]
+    types: [completed]
+  # gh workflow run auto-merge -R <owner>/<repo> -f pr=<n>
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: The PR number to gate
+        required: true
+        type: string
+
+permissions: {}
+
+concurrency:
+  group: auto-merge-${{ github.event.pull_request.number || inputs.pr || github.event.workflow_run.pull_requests[0].number || github.event.workflow_run.head_sha }}
+  cancel-in-progress: false
+
+jobs:
+  gate:
+    name: gate
+    if: >-
+      vars.ENABLE_PACKREVIEW_MERGE == 'true' && (
+      (github.event_name == 'pull_request_review'
+        && github.event.review.user.login == github.repository_owner
+        && github.event.review.state == 'commented'
+        && contains(github.event.review.body, '<!-- packreview:verdict v1 '))
+      || (github.event_name == 'workflow_run'
+        && github.event.workflow_run.event == 'pull_request'
+        && github.event.workflow_run.conclusion == 'success')
+      || (github.event_name == 'workflow_dispatch'
+        && github.actor == github.repository_owner))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write # the squash merge
+      pull-requests: write # the PR, its reviews, commits, files, comments and review threads
+      checks: read # the `ci` check run on the head
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version-file: .nvmrc
+
+      - name: Decide and merge
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+        run: node scripts/merge-gate/gate.mjs

@@ -1,0 +1,58 @@
+{
+  "owner": "example-owner",
+  "repo": "example-owner/example-repo",
+  "defaultBranch": "main",
+  "pr": {
+    "number": 7,
+    "state": "open",
+    "draft": false,
+    "headSha": "c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3",
+    "headRepo": "example-owner/example-repo",
+    "baseRepo": "example-owner/example-repo",
+    "baseRef": "main",
+    "author": "example-owner"
+  },
+  "prConsistent": true,
+  "checkRuns": [
+    {
+      "id": 501,
+      "name": "ci",
+      "app": "github-actions",
+      "headSha": "c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "checkRunsComplete": true,
+  "reviews": [
+    {
+      "id": 9001,
+      "user": "example-owner",
+      "state": "COMMENTED",
+      "body": "<!-- packreview:review -->\n<!-- packreview:head c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3 -->\n<!-- packreview:verdict v1 head=c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3 blocking=0 nits=1 -->\n**Actionable comments posted: 0**\nNo findings on this range.\n<details>\n<summary>Review details</summary>\n\n- Rules: CLAUDE.md\n\n</details>",
+      "commitId": "c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3",
+      "submittedAt": "2026-11-15T15:00:00Z"
+    }
+  ],
+  "reviewsComplete": true,
+  "reviewsSteady": true,
+  "commits": [
+    {
+      "sha": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+      "parents": ["ba5eba5eba5eba5eba5eba5eba5eba5eba5eba5e"]
+    },
+    {
+      "sha": "c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3",
+      "parents": ["a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"]
+    }
+  ],
+  "commitsComplete": true,
+  "comments": [],
+  "commentsComplete": true,
+  "threads": { "complete": true, "nodes": [{ "isResolved": true }] },
+  "files": [
+    { "filename": "src/app/page.tsx" },
+    { "filename": "src/lib/index.ts" }
+  ],
+  "filesComplete": true
+}

@@ -1,0 +1,50 @@
+# One workflow, one job, so one billed container start per push. The job is named `ci`: the branch
+# rule on main requires that check and the merge gate reads it on the PR's head. Nothing runs on
+# push to main (the gate merges a head this job already proved), and there is no ready_for_review
+# trigger (marking a draft ready would bill the same head twice). Expect 2 to 5 billed minutes a
+# push for a small app; measure after the first ten runs and write the number here.
+name: ci
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    name: ci
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: No em dashes
+        run: |
+          if git grep -n $'\xe2\x80\x94' -- ':!package-lock.json' ; then
+            echo "Em dash found (house style: none)."; exit 1
+          fi
+
+      # package.json "ci" runs the em dash check, lint, format check, typecheck, tests,
+      # test:gate (the merge gate's own tests) and build, the same command the session runs
+      # locally before every push. The step above repeats the em dash check so it holds even
+      # if the ci script is edited.
+      - name: Lint, typecheck, test, build
+        run: npm run ci
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"

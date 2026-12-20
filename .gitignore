@@ -1,0 +1,13 @@
+node_modules/
+.next/
+.env*
+!.env.example
+.vercel/
+coverage/
+check.png
+__pycache__/
+run*.json
+.venv/
+AGENTS.md
+.packreview.yml
+docs/

@@ -1,0 +1,3 @@
+# Every text file is stored and checked out with LF line endings, on Windows too (Git for Windows
+# converts to CRLF by default, which fails the format check and confuses the scanners).
+* text=auto eol=lf

@@ -1,0 +1,77 @@
+{
+  "owner": "example-owner",
+  "repo": "example-owner/example-repo",
+  "defaultBranch": "main",
+  "pr": {
+    "number": 8,
+    "state": "open",
+    "draft": false,
+    "headSha": "c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3",
+    "headRepo": "example-owner/example-repo",
+    "baseRepo": "example-owner/example-repo",
+    "baseRef": "main",
+    "author": "example-owner"
+  },
+  "prConsistent": true,
+  "checkRuns": [
+    {
+      "id": 611,
+      "name": "ci",
+      "app": "github-actions",
+      "headSha": "c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "checkRunsComplete": true,
+  "reviews": [
+    {
+      "id": 9101,
+      "user": "example-owner",
+      "state": "COMMENTED",
+      "body": "<!-- packreview:review -->\n<!-- packreview:head a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1 -->\n<!-- packreview:verdict v1 head=a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1 blocking=2 nits=0 -->\n**Actionable comments posted: 2**",
+      "commitId": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+      "submittedAt": "2026-11-15T14:00:00Z"
+    },
+    {
+      "id": 9102,
+      "user": "example-owner",
+      "state": "COMMENTED",
+      "body": "<!-- packreview:review -->\n<!-- packreview:head b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2 -->\n<!-- packreview:verdict v1 head=b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2 blocking=1 nits=0 -->\n**Actionable comments posted: 1**",
+      "commitId": "b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+      "submittedAt": "2026-11-15T16:00:00Z"
+    }
+  ],
+  "reviewsComplete": true,
+  "reviewsSteady": true,
+  "commits": [
+    {
+      "sha": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+      "parents": ["ba5eba5eba5eba5eba5eba5eba5eba5eba5eba5e"]
+    },
+    {
+      "sha": "b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+      "parents": ["a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"]
+    },
+    {
+      "sha": "c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3",
+      "parents": ["b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2"]
+    }
+  ],
+  "commitsComplete": true,
+  "comments": [
+    {
+      "id": 7001,
+      "createdAt": "2026-11-15T19:00:00Z",
+      "user": "example-owner",
+      "body": "Read of the fix diff: clean.\n<!-- fix-read:v1 sha=c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3 verdict=clean -->"
+    }
+  ],
+  "commentsComplete": true,
+  "threads": {
+    "complete": true,
+    "nodes": [{ "isResolved": true }, { "isResolved": true }, { "isResolved": true }]
+  },
+  "files": [{ "filename": "src/lib/index.ts" }],
+  "filesComplete": true
+}

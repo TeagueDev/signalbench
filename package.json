@@ -1,0 +1,9 @@
+{
+  "private": true,
+  "scripts": {
+    "ci": "node scripts/check-dashes.mjs && node --test scripts/merge-gate/gate.test.mjs && node smoke.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.1"
+  }
+}

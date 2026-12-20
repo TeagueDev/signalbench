@@ -1,0 +1,5 @@
+# squawk lints database migrations; packreview runs it from the repo root on every PR.
+# Set pg_version to your database's Postgres version (Supabase shows it in Project Settings).
+pg_version = "17.0"
+# Uncomment if your migration tool runs each migration file inside one transaction.
+# assume_in_transaction = true
