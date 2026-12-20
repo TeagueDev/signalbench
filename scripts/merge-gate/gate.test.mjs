@@ -1494,7 +1494,7 @@ describe('the PR read before and after its lists', () => {
 
 describe('the workflows the gate depends on', () => {
   const text = (name) =>
-    readFileSync(new URL(`../../.github/workflow-templates/${name}`, import.meta.url), 'utf8');
+    readFileSync(new URL(`../../.github/workflows/${name}`, import.meta.url), 'utf8');
   const gate = text('auto-merge.yml');
   const ci = text('ci.yml');
 

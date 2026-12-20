@@ -1,6 +1,6 @@
 # Signalbench | Ticket routing evaluation
 
-[Download the demo](https://github.com/TeagueDev/signalbench/archive/refs/heads/main.zip) · Extract the ZIP and open **index.html** in your browser.
+[Open live demo](https://teaguedev.github.io/signalbench/) · [Download the demo](https://github.com/TeagueDev/signalbench/archive/refs/heads/main.zip) · Extract the ZIP and open **index.html** in your browser.
 
 Compare routing predictions for 12 synthetic customer requests across Billing, Returns, Account and Delivery. The dashboard shows exact-match accuracy, missed routes and per-ticket comparisons. The included scores are illustrative, not measurements of a deployed model.
 
@@ -24,4 +24,4 @@ Run `python -m unittest` and, with Node 24 and Edge on Windows or Chrome on Linu
 
 ![Reviewing an error](detail.png)
 
-The optional CI and merge checks are stored as inactive templates in .github/workflow-templates. All tests run locally.
+GitHub Actions runs CI on pull requests. Automatic merging is disabled by default.
